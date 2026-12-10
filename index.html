@@ -13214,7 +13214,7 @@ function drawOverlay() {
 }
 
 'use strict';
-const APP = 'slide-review', VERSION = '0.6.2';
+const APP = 'slide-review', VERSION = '0.6.3';
 const $ = s => document.querySelector(s);
 const esc = s => String(s ?? '').replace(/[&<>"']/g, c => ({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
 
@@ -13684,8 +13684,6 @@ function wire() {
     else if (k === 'escape') { if (S.help) { S.help = false; emit(); } else if (S.tool !== 'pan') setTool('pan'); }
   });
   window.addEventListener('beforeunload', e => { if (S.dirty && S.mode === 'live') { e.preventDefault(); e.returnValue = ''; } });
-  // Inside the Flywheel frame, go full screen on first interaction (the frame allows it); Esc exits.
-  if (window.top !== window) document.addEventListener('pointerdown', function once() { document.removeEventListener('pointerdown', once); if (!document.fullscreenElement && S.mode === 'live') document.documentElement.requestFullscreen?.().catch(() => {}); }, { once: true });
 }
 function toggleHide() { S.hidden = !S.hidden; anno.setStyle(styleFn); drawOverlay(); emit(); }
 function toggleFocus() { S.focus = !S.focus; emit(); setTimeout(() => viewer && viewer.forceResize && viewer.forceResize(), 30); }
